@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurox"
+version = "0.1.0"
+description = "Precision functional mapping in opioid use disorder — a Python replication of Gordon et al. 2017 (Midnight Scan Club) individualized network mapping."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
+# Curated, pinned RUNTIME dependencies (the ~16 packages the pipeline actually
+# imports).
+dependencies = [
+    "numpy==2.2.6",
+    "scipy==1.15.3",
+    "pandas==2.3.3",
+    "nibabel==5.4.2",
+    "nilearn==0.13.1",
+    "infomap==2.9.2",
+    "bctpy==0.6.1",
+    "networkx==3.4.2",
+    "gdist==2.1.0",
+    "surfplot==0.2.0",
+    "brainspace==0.2.1",
+    "vtk==9.6.1",
+    "matplotlib==3.10.8",
+    "pillow==12.1.1",
+    "tqdm==4.67.3",
+    "python-dotenv==1.2.2",
+]
+
+[project.optional-dependencies]
+# Jupyter stack for the exploratory / QC / viz notebooks under notebooks/.
+notebooks = ["jupyterlab==4.5.6", "ipykernel==7.2.0", "ipywidgets==8.1.8"]
+dev = ["pytest==9.0.2"]
+
+# ── Flat "src" layout: the modules keep their top-level names (netmap,
+# parcel_network_structure, …) so existing `from netmap import …` statements in
+# scripts and notebooks work unchanged after `pip install -e .`. ──
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = [
+    "neurox_config",
+    "netmap",
+    "netmap_viz",
+    "parcel_network_structure",
+    "watershed_parcellation",
+    "RSFC_preprocessing",
+]

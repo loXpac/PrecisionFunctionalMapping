@@ -1,0 +1,26 @@
+# Curated, pinned runtime dependencies for the NeuroX pipeline.
+# These are the ~16 packages the code actually imports (versions taken from the
+# original working environment). Installing the editable package pulls the same
+# set: `pip install -e .`
+#
+# External (non-pip) tools the pipeline also needs — see README "Setup":
+#   - Connectome Workbench  (wb_command)        set WB_COMMAND in .env
+#   - udocker + nipreps/fmriprep:25.0.0 image   (Stage 1 only)
+#   - FreeSurfer license file                    set FS_LICENSE in .env
+
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+nibabel==5.4.2
+nilearn==0.13.1
+infomap==2.9.2
+bctpy==0.6.1
+networkx==3.4.2
+gdist==2.1.0
+surfplot==0.2.0
+brainspace==0.2.1
+vtk==9.6.1
+matplotlib==3.10.8
+pillow==12.1.1
+tqdm==4.67.3
+python-dotenv==1.2.2

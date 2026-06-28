@@ -1,0 +1,40 @@
+# ── Secrets / machine-specific config ───────────────────────────────────────
+# FreeSurfer license key and local .env — never commit
+.env
+license.txt
+*.license
+
+# ── Large data & regenerable outputs (kept on disk, never in git) ────────────
+data/
+results/OUD/
+cache/
+logs/
+external/*
+!external/README.md
+
+# Copyrighted source papers — cite them, don't commit them (see docs/sources/README.md)
+docs/
+
+# Large binary artefacts anywhere (Singularity images, numpy dumps)
+*.simg
+*.npy
+*.npz
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+*.egg-info/
+build/
+dist/
+
+# ── Jupyter ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Editor / OS backups & cruft ──────────────────────────────────────────────
+*.bak
+*~
+.DS_Store
